@@ -4,10 +4,9 @@ import { BillboardColumn } from "./components/columns";
 import { format } from "date-fns"
 
 
-const BillBoardsPage = async ({
-  params
-}: {params: {storeid: string}}) => {
-  
+const BillBoardsPage = async (props: {params: Promise<{storeid: string}>}) => {
+  const params = await props.params;
+
   const billboards = await prismadb.billboard.findMany({
     where: {
       storeId: params.storeid
@@ -22,7 +21,7 @@ const BillBoardsPage = async ({
     label: item.label,
     createdAt: format(item.createdAt, "MMMM do, yyyy")
   }))
-  
+
   return (
     <div className="flex-col">
        <div className="flex-1 p-8 pt-6 space-y-4">

@@ -5,7 +5,7 @@ import * as z from "zod";
 import { Button } from "@/components/ui/button"
 import Heading from "@/components/ui/heading"
 import { Separator } from "@/components/ui/separator"
-import { Store } from "@prisma/client"
+import type { Store } from "@/lib/generated/prisma/client"
 import { Trash } from "lucide-react"
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";

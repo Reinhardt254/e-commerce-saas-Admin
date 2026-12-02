@@ -4,10 +4,9 @@ import { SizeColumn } from "./components/columns";
 import { format } from "date-fns"
 
 
-const sizesPage = async ({
-  params
-}: {params: {storeid: string}}) => {
-  
+const sizesPage = async (props: {params: Promise<{storeid: string}>}) => {
+  const params = await props.params;
+
   const sizes = await prismadb.size.findMany({
     where: {
       storeId: params.storeid
@@ -23,7 +22,7 @@ const sizesPage = async ({
     value: item.value,
     createdAt: format(item.createdAt, "MMMM do, yyyy")
   }))
-  
+
   return (
     <div className="flex-col">
        <div className="flex-1 p-8 pt-6 space-y-4">

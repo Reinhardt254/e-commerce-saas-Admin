@@ -5,36 +5,41 @@ import {redirect} from "next/navigation";
 
 
 
-export default async function DashboardLayout({
-    children,
-    params
-}: {
-    children: React.ReactNode
-    params: {storeId: string}
-}) {
-    const {userId} = auth()
+export default async function DashboardLayout(
+ props: {
+     children: React.ReactNode
+     params: Promise<{storeid: string}>
+ }
+) {
+ const params = await props.params;
 
-    if(!userId) {
-        redirect("/sign-in")
-    }
+ const {
+  children
+ } = props;
 
-   const store = await prismadb.store.findFirst({
-     where: {
-        id: params.storeId,
-        userId,
-     }
-   });
+ const {userId} = await auth()
 
-   if(!store){
-    redirect("/")
+ if(!userId) {
+     redirect("/sign-in")
+ }
+
+ const store = await prismadb.store.findFirst({
+   where: {
+      id: params.storeid,
+      userId,
    }
+ });
 
-   return (
-    <>
-     <Navbar />
-      {children}
-    </>
-   )
+ if(!store){
+  redirect("/")
+ }
+
+ return (
+  <>
+   <Navbar />
+    {children}
+  </>
+ )
 }
 
 

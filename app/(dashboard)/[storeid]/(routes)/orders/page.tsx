@@ -4,10 +4,9 @@ import { OrderColumn } from "./components/columns";
 import { format } from "date-fns"
 import { formatter } from "@/lib/utils";
 
-const OrdersPage = async ({
-  params
-}: {params: {storeid: string}}) => {
-  
+const OrdersPage = async (props: {params: Promise<{storeid: string}>}) => {
+  const params = await props.params;
+
   const orders = await prismadb.order.findMany({
     where: {
       storeId: params.storeid
@@ -35,7 +34,7 @@ const OrdersPage = async ({
     isPaid: item.isPaid,
     createdAt: format(item.createdAt, "MMMM do, yyyy")
   }))
-  
+
   return (
     <div className="flex-col">
        <div className="flex-1 p-8 pt-6 space-y-4">

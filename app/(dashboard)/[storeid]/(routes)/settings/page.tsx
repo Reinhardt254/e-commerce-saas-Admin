@@ -4,14 +4,15 @@ import { redirect } from "next/navigation";
 import SettingsForm from "./components/settings-form";
 
 interface SettingsPageProps {
-  params: {
+  params: Promise<{
     storeid: string;
-  }
+  }>
 }
 
-const SettingsPage: React.FC<SettingsPageProps> = async({params}) => {
+const SettingsPage: React.FC<SettingsPageProps> = async props => {
+  const params = await props.params;
 
-  const {userId} = auth();
+  const {userId} = await auth();
 
   if(!userId){
     redirect("/sign-in")

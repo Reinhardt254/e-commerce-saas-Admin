@@ -2,12 +2,10 @@ import prismadb from "@/lib/prismadb";
 import { auth } from "@clerk/nextjs/server";
 import { NextResponse } from "next/server";
 
-export const POST = async (
-  req: Request,
-  { params }: { params: { storeId: string } }
-) => {
+export const POST = async (req: Request, props: { params: Promise<{ storeId: string }> }) => {
+  const params = await props.params;
   try {
-    const { userId } = auth();
+    const { userId } = await auth();
     const body = await req.json();
 
     const { name, billboardId } = body;
@@ -54,10 +52,8 @@ export const POST = async (
   }
 };
 
-export const GET = async (
-  req: Request,
-  { params }: { params: { storeId: string } }
-) => {
+export const GET = async (req: Request, props: { params: Promise<{ storeId: string }> }) => {
+  const params = await props.params;
   try {
     if (!params.storeId) {
       return new NextResponse("StoreId is required", { status: 400 });

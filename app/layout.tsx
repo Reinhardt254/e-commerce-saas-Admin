@@ -18,8 +18,8 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-   <ClerkProvider> 
-     <html lang="en">
+   <ClerkProvider afterSignOutUrl="/"> 
+     <html lang="en" suppressHydrationWarning>
        <body className={inter.className}> 
         <ThemeProvider 
             attribute="class"

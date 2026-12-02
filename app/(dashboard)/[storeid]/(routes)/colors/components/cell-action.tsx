@@ -8,7 +8,7 @@ import { useParams, useRouter } from "next/navigation";
 import { useState } from "react";
 import axios from "axios";
 import { AlertModal } from "@/components/models/alert-modal";
-import { Color } from "@prisma/client";
+import type { Color } from "@/lib/generated/prisma/client";
 import { ColorColumn } from "./columns";
 
 

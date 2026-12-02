@@ -9,7 +9,7 @@ import { ModeToggle } from './theme-toggle'
 
 const Navbar = async () => {
 
-  const {userId} = auth();
+  const {userId} = await auth();
 
   if(!userId){
     redirect("/sign-in")
@@ -29,7 +29,7 @@ const Navbar = async () => {
         <MainNav className='mx-6'/>
         <div className='flex items-center ml-auto space-x-4'>
            <ModeToggle />
-           <UserButton afterSignOutUrl='/'/>   
+           <UserButton />   
         </div>
       </div>
     </div>

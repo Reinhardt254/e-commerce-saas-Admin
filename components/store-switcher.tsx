@@ -1,6 +1,6 @@
 "use client"
 
-import { Store } from "@prisma/client"
+import type { Store } from "@/lib/generated/prisma/client"
 import { Popover, PopoverContent, PopoverTrigger } from "./ui/popover"
 import { useStoreModal } from "@/hooks/use-store-modal";
 import { useParams, useRouter } from "next/navigation";

@@ -23,9 +23,13 @@ const ImageUpload: React.FC<ImageUploadProps> = ({
         setIsMounted(true);
     }, [])
 
-    const onUpload = (result: any) => {
-        onChange(result.info.secure_url)
-    }
+    const onUpload = (result: {
+        info?: string | { secure_url?: string };
+    }) => {
+        if (result.info && typeof result.info !== "string" && result.info.secure_url) {
+            onChange(result.info.secure_url);
+        }
+    };
 
     if (!isMounted){
         return null;
@@ -58,7 +62,7 @@ const ImageUpload: React.FC<ImageUploadProps> = ({
                     </div>
                 ))}
             </div>
-            <CldUploadWidget onUpload={onUpload} uploadPreset="p5uzglmw">
+            <CldUploadWidget onSuccess={onUpload} uploadPreset="p5uzglmw">
                 {({open}) => {
                     const onClick = () => {
                         open()

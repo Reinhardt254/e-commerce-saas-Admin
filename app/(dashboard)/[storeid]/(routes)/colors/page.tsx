@@ -4,10 +4,9 @@ import { ColorColumn } from "./components/columns";
 import { format } from "date-fns"
 
 
-const ColorsPage = async ({
-  params
-}: {params: {storeid: string}}) => {
-  
+const ColorsPage = async (props: {params: Promise<{storeid: string}>}) => {
+  const params = await props.params;
+
   const colors = await prismadb.color.findMany({
     where: {
       storeId: params.storeid
@@ -23,7 +22,7 @@ const ColorsPage = async ({
     value: item.value,
     createdAt: format(item.createdAt, "MMMM do, yyyy")
   }))
-  
+
   return (
     <div className="flex-col">
        <div className="flex-1 p-8 pt-6 space-y-4">

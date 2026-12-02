@@ -5,10 +5,9 @@ import { format } from "date-fns"
 import { formatter } from "@/lib/utils";
 
 
-const ProductsPage = async ({
-  params
-}: {params: {storeid: string}}) => {
-  
+const ProductsPage = async (props: {params: Promise<{storeid: string}>}) => {
+  const params = await props.params;
+
   const products = await prismadb.product.findMany({
     where: {
       storeId: params.storeid
@@ -34,7 +33,7 @@ const ProductsPage = async ({
     color: item.color.value,
     createdAt: format(item.createdAt, "MMMM do, yyyy")
   }))
-  
+
   return (
     <div className="flex-col">
        <div className="flex-1 p-8 pt-6 space-y-4">
